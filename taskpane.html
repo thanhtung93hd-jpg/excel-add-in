@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ Excel — Thanh bên</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+<header>
+  <div class="logo">▦</div>
+  <div>
+    <h1>Công cụ Excel</h1>
+    <p>Ra lệnh tiếng Việt, xử lý ngay trong Excel</p>
+  </div>
+</header>
+
+<section class="card">
+  <div class="row between">
+    <strong>1. Dữ liệu</strong>
+    <span id="trangThai" class="badge">Chưa đọc</span>
+  </div>
+  <label class="check"><input type="checkbox" id="chiVungChon"> Chỉ lấy vùng đang chọn (bỏ chọn = toàn bộ sheet)</label>
+  <div class="row">
+    <button id="btnDoc" class="primary">Đọc dữ liệu từ Excel</button>
+    <button id="btnMau" class="ghost">Dữ liệu mẫu</button>
+  </div>
+  <p id="thongTinDuLieu" class="muted">Mở sheet chứa bảng dữ liệu (hàng đầu là tiêu đề cột), rồi bấm Đọc dữ liệu.</p>
+  <div id="xemTruocGoc" class="tableWrap small"></div>
+</section>
+
+<section class="card">
+  <strong>2. Ra lệnh</strong>
+  <div class="quick">
+    <button data-lenh="làm sạch dữ liệu">Làm sạch</button>
+    <button data-lenh="xoá dòng trùng">Xoá dòng trùng</button>
+    <button data-lenh="chuẩn hoá ngày">Chuẩn hoá ngày</button>
+    <button data-lenh="tạo dashboard">Tạo dashboard</button>
+  </div>
+  <div id="hoiThoai" class="chat"></div>
+  <div class="commandBar">
+    <input id="oLenh" type="text" placeholder="Ví dụ: tổng Doanh thu theo Khách hàng" autocomplete="off">
+    <button id="btnChay" class="primary">Chạy</button>
+  </div>
+  <div id="goiY" class="suggest"></div>
+</section>
+
+<section class="card" id="khuKetQua" hidden>
+  <div class="row between">
+    <strong>3. Xem trước kết quả</strong>
+    <span id="tomTatKetQua" class="badge"></span>
+  </div>
+  <p id="moTaKetQua" class="muted"></p>
+  <div id="xemTruocKetQua" class="tableWrap"></div>
+  <label class="check"><input type="radio" name="cachGhi" value="sheetMoi" checked> Ghi ra sheet kết quả mới (không phá dữ liệu gốc)</label>
+  <label class="check"><input type="radio" name="cachGhi" value="ghiDe"> Ghi đè vùng dữ liệu đang chọn</label>
+  <div class="row">
+    <button id="btnApDung" class="primary">Áp dụng vào Excel</button>
+    <button id="btnHoanTac" class="ghost" disabled>Hoàn tác lần ghi trước</button>
+  </div>
+</section>
+
+<footer>
+  Xử lý bằng quy tắc ngay trong panel, không gửi dữ liệu ra ngoài, không cần API.
+  Lệnh ngoài phạm vi đã dạy sẽ được báo rõ kèm gợi ý.
+</footer>
+
+<script src="logic.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
